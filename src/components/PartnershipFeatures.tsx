@@ -35,7 +35,7 @@ const PartnershipFeatures: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-gray-50">
+    <section id='benefits' className="py-20 bg-gray-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
@@ -64,9 +64,7 @@ const PartnershipFeatures: React.FC = () => {
                 Our RESTful API allows you to seamlessly integrate data removal services 
                 into your existing workflows and client management systems.
               </p>
-              <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium">
-                View API Documentation
-              </button>
+
             </div>
             <div className="flex-1">
               <img 

@@ -1,5 +1,18 @@
 import React from 'react';
+import { ReusableFormModal, type EmbeddedForm } from "./ReusableFormModal";
 
+/* Forms config passed to the reusable modal */
+const forms: EmbeddedForm[] = [
+  {
+    id: "book",
+    label: "Become a Partner",
+    title: "Book a Partner Call",
+    type: "iframe",
+    // Your booking link embedded in the modal
+    src: "https://api.leadconnectorhq.com/widget/booking/I7xFVVa8mWecX6ywbVFB",
+    iframeTitle: "Partner Booking",
+  }
+];
 const Stats: React.FC = () => {
   const stats = [
     {
@@ -13,9 +26,9 @@ const Stats: React.FC = () => {
       description: "Comprehensive coverage"
     },
     {
-      number: "50K+",
-      label: "Records Removed",
-      description: "Protecting thousands daily"
+      number: "5K+",
+      label: "Inquiries Removed",
+      description: "Protecting Credit Reports"
     },
     {
       number: "24/7",
@@ -28,7 +41,7 @@ const Stats: React.FC = () => {
       description: "Results or money back"
     },
     {
-      number: "15K+",
+      number: "1.5K+",
       label: "Happy Clients",
       description: "Trusted by thousands"
     },
@@ -77,14 +90,11 @@ const Stats: React.FC = () => {
 
         <div className="text-center mt-16">
           <div className="bg-white/10 backdrop-blur-sm rounded-xl p-8 max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold mb-4">Ready to Protect Your Privacy?</h3>
+            <h3 className="text-2xl font-bold mb-4">Ready to Start Your Journey?</h3>
             <p className="text-blue-100 mb-6">
               Join thousands of satisfied clients who have successfully removed their 
               personal information from the internet.
             </p>
-            <button className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-3 rounded-lg font-semibold transition-colors">
-              Get Your Free Privacy Scan
-            </button>
           </div>
         </div>
       </div>

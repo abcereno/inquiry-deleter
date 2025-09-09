@@ -6,7 +6,7 @@ const Testimonials: React.FC = () => {
       name: "Sarah Johnson",
       role: "Marketing Director",
       image: "https://d64gsuwffb70l.cloudfront.net/68bf74a869822214161919c9_1757377749597_cf55fd43.webp",
-      quote: "They removed my information from over 200 sites in just 45 days. My privacy is finally protected and I can sleep better at night."
+      quote: "They removed my information from over 200 sites in just 45 days. My Inquiries is finally protected and I can sleep better at night."
     },
     {
       name: "Michael Chen",
@@ -30,13 +30,13 @@ const Testimonials: React.FC = () => {
       name: "Lisa Park",
       role: "Attorney",
       image: "https://d64gsuwffb70l.cloudfront.net/68bf74a869822214161919c9_1757377753298_0335802a.webp",
-      quote: "Their legal approach to removals is thorough and effective. I recommend them to all my clients who need privacy protection."
+      quote: "Their legal approach to removals is thorough and effective. I recommend them to all my clients who need Inquiries Deleted."
     },
     {
       name: "James Wilson",
       role: "Consultant",
       image: "https://d64gsuwffb70l.cloudfront.net/68bf74a869822214161919c9_1757377760159_57e09b40.webp",
-      quote: "The 98% success rate isn't just marketing - they actually deliver. My online presence is completely clean now."
+      quote: "The 98% success rate isn't just marketing - they actually deliver. My credit report is completely clean now."
     }
   ];
 
@@ -48,7 +48,7 @@ const Testimonials: React.FC = () => {
             Client Success Stories
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            See how we've helped thousands of clients protect their privacy and 
+            See how we've helped thousands of clients protect their Inquiries and 
             regain control of their personal information online.
           </p>
         </div>

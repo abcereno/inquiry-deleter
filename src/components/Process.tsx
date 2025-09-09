@@ -1,5 +1,64 @@
-import React from 'react';
+import React, { useEffect } from "react";
+import { ReusableFormModal, type EmbeddedForm } from "./ReusableFormModal";
 
+/* --- Load LeadConnector form script once --- */
+function useLeadConnectorScript() {
+  useEffect(() => {
+    const src = "https://link.msgsndr.com/js/form_embed.js";
+    if (document.querySelector(`script[src="${src}"]`)) return;
+    const s = document.createElement("script");
+    s.src = src;
+    s.async = true;
+    document.body.appendChild(s);
+    // We keep the script for subsequent mounts; no cleanup needed.
+  }, []);
+}
+
+/* --- Local component forms to render inside the modal --- */
+const StartInquiryForm: React.FC = () => {
+  useLeadConnectorScript();
+
+  return (
+    <div
+      className="rounded-2xl overflow-y-scroll border border-white/10 bg-white/5"
+      style={{ height: "70vh" }} // ensures iframe fills modal content area
+    >
+      <iframe
+        src="https://api.leadconnectorhq.com/widget/form/JujQjcM3FAQvjo0nqCI6"
+        id="inline-JujQjcM3FAQvjo0nqCI6"
+        title="Individual Agreement Form"
+        data-layout='{"id":"INLINE"}'
+        data-trigger-type="alwaysShow"
+        data-trigger-value=""
+        data-activation-type="alwaysActivated"
+        data-activation-value=""
+        data-deactivation-type="neverDeactivate"
+        data-deactivation-value=""
+        data-form-name="Individual Agreement Form"
+        data-height="1397"
+        data-layout-iframe-id="inline-JujQjcM3FAQvjo0nqCI6"
+        data-form-id="JujQjcM3FAQvjo0nqCI6"
+        loading="lazy"
+        style={{
+          width: "100%",
+          height: "100%",
+          border: "none",
+          borderRadius: 12,
+        }}
+      />
+    </div>
+  );
+};
+
+const forms: EmbeddedForm[] = [
+  {
+    id: "start",
+    label: "Start Your Inquiry Deletion",
+    title: "Start Inquiry Deletion",
+    type: "component",
+    component: StartInquiryForm,
+  }
+];
 const Process: React.FC = () => {
   const steps = [
     {
@@ -60,9 +119,18 @@ const Process: React.FC = () => {
           <div className="bg-blue-50 rounded-xl p-8 max-w-2xl mx-auto">
             <h3 className="text-2xl font-bold text-gray-900 mb-4">Average Timeline</h3>
             <p className="text-gray-600 mb-6">Most removals are completed within 30-60 days, with ongoing monitoring for life.</p>
-            <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
-              Start Your Removal Process
-            </button>
+          <ReusableFormModal forms={forms}>
+            {(openWith) => (
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                  onClick={() => openWith("start")}
+                  className="bg-blue-600 mt-10 hover:bg-blue-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors"
+                >
+                  Start Inquiry Deletion
+                </button>
+              </div>
+            )}
+          </ReusableFormModal>
           </div>
         </div>
       </div>

@@ -1,5 +1,18 @@
 import React, { useState } from 'react';
+import { ReusableFormModal, type EmbeddedForm } from "./ReusableFormModal";
 
+/* Forms config passed to the reusable modal */
+const forms: EmbeddedForm[] = [
+  {
+    id: "book",
+    label: "Become a Partner",
+    title: "Book a Partner Call",
+    type: "iframe",
+    // Your booking link embedded in the modal
+    src: "https://api.leadconnectorhq.com/widget/booking/I7xFVVa8mWecX6ywbVFB",
+    iframeTitle: "Partner Booking",
+  }
+];
 const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -66,9 +79,18 @@ const FAQ: React.FC = () => {
 
         <div className="text-center mt-16">
           <p className="text-gray-600 mb-6">Still have questions?</p>
-          <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
-            Contact Our Privacy Experts
-          </button>
+          <ReusableFormModal forms={forms}>
+            {(openWith) => (
+              <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+                <button
+                  onClick={() => openWith("book")}
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors"
+                >
+                  Become a Partner
+                </button>
+              </div>
+            )}
+          </ReusableFormModal>
         </div>
       </div>
     </section>
